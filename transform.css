@@ -1,0 +1,28 @@
+.main
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: red;
+    height: 100vh;
+}
+.box{
+    height: 100px;
+    background-color: yellow;
+    width: 100px;
+    border: solid black;
+    border-radius: 2px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    
+    
+}
+.box:hover {
+    /* transform: skew(45deg); */
+    /* transform: rotate(45deg); */
+    /* transform: scale(0.5); */
+    /* transform: translateX(100px); */
+    /* transform: translateY(100px); */
+    transform: translate(100px,100px);
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiverse Portal Access - Crazy Login</title>
+    <link rel="stylesheet" href="crazy_login.css">
+</head>
+<body>
+
+    <!-- Dynamic Particle Field -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Theme / Mode Controls -->
+    <div class="control-bar">
+        <button class="mode-btn active" id="btn-cyber" data-mode="cyber">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            Cyberpunk
+        </button>
+        <button class="mode-btn" id="btn-gravity" data-mode="gravity">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+            Chaos Gravity
+        </button>
+        <button class="mode-btn" id="btn-hacker" data-mode="hacker">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            Hacker Cmd
+        </button>
+    </div>
+
+    <!-- Login Container supporting dimension shifts -->
+    <div class="portal-container cyber-active" id="portal">
+
+        <!-- 1. Cyberpunk Main Form Card -->
+        <div class="login-card" id="login-card">
+            
+            <div class="card-header grav-element" id="header-part">
+                <!-- SVG Security Agent with Dynamic pupil movement & shutter hands -->
+                <svg class="robot-agent" id="security-agent" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Robot Ears/Antennas -->
+                    <rect x="18" y="38" width="6" height="14" rx="3" fill="#00f0ff" />
+                    <rect x="76" y="38" width="6" height="14" rx="3" fill="#00f0ff" />
+                    <line x1="50" y1="15" x2="50" y2="28" stroke="#ff007f" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="50" cy="13" r="5" fill="#ff007f"/>
+                    
+                    <!-- Head Outer Shape -->
+                    <rect x="22" y="24" width="56" height="52" rx="18" fill="#141226" stroke="#00f0ff" stroke-width="4"/>
+                    
+                    <!-- Visor Background -->
+                    <rect x="28" y="34" width="44" height="24" rx="10" fill="#070714" stroke="#ff007f" stroke-width="2"/>
+                    
+                    <!-- Left Eye Group -->
+                    <g class="eye-group" id="left-eye-group">
+                        <circle cx="39" cy="46" r="8" fill="#1d1d36"/>
+                        <circle class="pupil" id="left-pupil" cx="39" cy="46" r="3.5" fill="#00f0ff" filter="drop-shadow(0 0 3px #00f0ff)"/>
+                    </g>
+                    
+                    <!-- Right Eye Group -->
+                    <g class="eye-group" id="right-eye-group">
+                        <circle cx="61" cy="46" r="8" fill="#1d1d36"/>
+                        <circle class="pupil" id="right-pupil" cx="61" cy="46" r="3.5" fill="#00f0ff" filter="drop-shadow(0 0 3px #00f0ff)"/>
+                    </g>
+                    
+                    <!-- Shutter Plates (Hides eyes when user types password) -->
+                    <path class="shutter" id="left-shutter" d="M 28 58 L 28 34 L 50 34 L 50 58 Z" fill="#141226" style="transform: translateY(-30px); transition: transform 0.3s ease-out;"/>
+                    <path class="shutter" id="right-shutter" d="M 50 58 L 50 34 L 72 34 L 72 58 Z" fill="#141226" style="transform: translateY(-30px); transition: transform 0.3s ease-out;"/>
+
+                    <!-- Mouth / Waveform line -->
+                    <path d="M 40 64 Q 50 60 60 64" stroke="#00f0ff" stroke-width="3" stroke-linecap="round" fill="none"/>
+                </svg>
+                
+                <h2 id="title-text">SECURE LOGIN</h2>
+                <p id="subtitle-text">Scan credentials to cross realms</p>
+            </div>
+
+            <!-- Login Form -->
+            <form class="login-form" id="login-form" autocomplete="off" onsubmit="return false;">
+                
+                <!-- Username Input -->
+                <div class="input-group grav-element" id="user-group">
+                    <input type="text" id="username" required placeholder=" ">
+                    <label for="username">Dimension Identity (Username)</label>
+                </div>
+
+                <!-- Password Input -->
+                <div class="input-group grav-element" id="pass-group">
+                    <input type="password" id="password" required placeholder=" ">
+                    <label for="password">Security Portal Pass (Password)</label>
+                    <div class="pwd-strength-bar">
+                        <div class="pwd-strength-indicator" id="strength-indicator"></div>
+                    </div>
+                </div>
+
+                <!-- Remember and Links -->
+                <div class="pwd-actions grav-element" id="actions-group">
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" id="remember-me" style="accent-color: var(--glow-cyan); width: 14px; height: 14px;"> Remember Dimension
+                    </label>
+                    <a href="#" class="forgot-link" id="btn-forgot">Recover Matrix?</a>
+                </div>
+
+                <!-- Action Button -->
+                <button type="submit" class="btn-submit grav-element" id="submit-group">
+                    INITIALIZE LINK
+                </button>
+
+                <!-- Socials -->
+                <div class="divider grav-element" id="divider-group">or link alternative frequencies</div>
+
+                <div class="social-btns grav-element" id="socials-group">
+                    <button class="social-btn" type="button" id="btn-github">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                        GitHub
+                    </button>
+                    <button class="social-btn" type="button" id="btn-discord">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                        Discord
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 2. Hacker Terminal Card -->
+        <div class="hacker-terminal" id="terminal">
+            <div class="terminal-header">
+                <div class="terminal-dots">
+                    <div class="dot" style="background-color: var(--glow-magenta);"></div>
+                    <div class="dot" style="background-color: var(--glow-cyan);"></div>
+                    <div class="dot" style="background-color: var(--glow-green);"></div>
+                </div>
+                <span>realm-gatekeepers-terminal v1.0.3</span>
+                <span>tty1</span>
+            </div>
+            <div class="terminal-body">
+                <div class="terminal-history" id="terminal-history">==================================================
+*   QUANTUM NETWORKS SECURE TERMINAL SHIFTED   *
+*   Type 'help' to see authorized gate keys.   *
+==================================================
+[SYSTEM DETECTED RECRUIT ID: 812]
+[Awaiting command...]</div>
+                <div class="terminal-input-row">
+                    <span class="prompt">$</span>
+                    <input type="text" class="terminal-stdin" id="terminal-input" autofocus autocomplete="off" placeholder="type login or help...">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Immersive Space-Time Warp Success Screen -->
+    <div class="success-screen" id="success-screen">
+        <div class="warp-grid" id="warp-grid"></div>
+        <div class="success-card">
+            <div class="success-icon">✧ 🛰️ ✧</div>
+            <h1>Realm Shift Successful</h1>
+            <p>Welcome, wanderer. Your neural frequency has synced with our sandbox.</p>
+            <button class="btn-proceed" id="btn-proceed">ENTER THE SANDBOX</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="crazy_login.js"></script>
+</body>
+</html>

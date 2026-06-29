@@ -1,0 +1,28 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+body{
+  background: rgb(209, 195, 195);
+  color: #222;
+}
+.navbar {
+  display=flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: #222;
+}
+
+.navbar h2{
+  color: white;
+}
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+.navlinks li{
+    margin-left: 25px;
+}

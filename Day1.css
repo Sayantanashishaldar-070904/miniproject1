@@ -1,0 +1,17 @@
+.container {
+    display: flex;
+    border: 2px solid black;
+    height: 500px;
+    width: 500px;
+    justify-content: center;
+}
+.a {
+     display: flex;
+    border: solid rgb(74, 6, 247);
+    border-radius: 5px;
+    height: 80px;
+    width: 170px;
+    background-color: red;
+    /* justify-content: center; */
+    /* align-items: center; */
+}

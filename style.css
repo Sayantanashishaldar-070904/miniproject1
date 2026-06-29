@@ -1,0 +1,16 @@
+.btn {
+  border:5px solid green;
+  height: 50px;
+  width: 80px;
+  background-color:aqua;
+}
+.btn:active {
+    background-color:purple;
+    color:blue;
+}
+a {
+  color:aqua;
+}
+a:visited {
+  color:blueviolet;
+}
